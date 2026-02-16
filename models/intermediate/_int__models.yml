@@ -1,0 +1,69 @@
+version: 1
+
+models:
+  - name: int_activity_summary
+    description: "All activities enriched with sequencing and status"
+    columns:
+      - name: activity_id
+        description: "Unique activity identifier"
+        tests:
+          - unique
+          - not_null
+      - name: activity_sequence_by_type
+        description: "Sequence number for this activity type per deal (1st call, 2nd call, etc.)"
+        
+  - name: int_deal_activity_aggregates
+    description: "Activity metrics aggregated per deal"
+    columns:
+      - name: deal_id
+        description: "Deal identifier"
+        tests:
+          - unique
+          - not_null
+      - name: first_sales_call_1_date
+        description: "Date of first sales call (meeting type)"
+      - name: first_sales_call_2_date
+        description: "Date of second sales call (sc_2 type)"
+        
+  - name: int_deal_timeline
+    description: "Complete stage transition history for all deals"
+    columns:
+      - name: deal_id
+        description: "Deal identifier"
+        tests:
+          - not_null
+      - name: stage_name
+        description: "Standardized stage name"
+      - name: is_progression
+        description: "True if this was a forward stage movement"
+        
+  - name: int_deal_current_state
+    description: "Current state of each deal"
+    columns:
+      - name: deal_id
+        description: "Deal identifier"
+        tests:
+          - unique
+          - not_null
+      - name: deal_status
+        description: "Open, Won, or Lost"
+        
+  - name: int_deal_funnel_entries
+    description: "Event log of when deals entered each funnel step"
+    columns:
+      - name: deal_id
+        description: "Deal identifier"
+        tests:
+          - not_null
+      - name: funnel_step
+        description: "Stage or activity name"
+      - name: entry_source
+        description: "Stage or Activity"
+        
+  - name: int_deal_stage_duration
+    description: "Duration metrics for each stage per deal"
+    columns:
+      - name: deal_id
+        description: "Deal identifier"
+      - name: days_in_stage
+        description: "Number of days spent in this stage"

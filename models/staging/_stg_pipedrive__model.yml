@@ -1,0 +1,56 @@
+version: 1
+
+models:
+  - name: stg_stages
+    description: "Staging table for Pipedrive stages with standardized names"
+    columns:
+      - name: stage_id
+        description: "Unique identifier for the stage"
+        tests:
+          - unique
+          - not_null
+      - name: stage_name
+        description: "Standardized stage name matching funnel requirements"
+        
+  - name: stg_activities
+    description: "Staging table for Pipedrive activities with categorization"
+    columns:
+      - name: activity_id
+        description: "Unique identifier for the activity"
+        tests:
+          - unique
+          - not_null
+      - name: activity_type_code
+        description: "Activity type code from Pipedrive"
+      - name: activity_category
+        description: "Categorized activity type (Call, Follow-up, Other)"
+        
+  - name: stg_activity_types
+    description: "Reference table for activity types"
+    columns:
+      - name: activity_type_id
+        description: "Unique identifier for activity type"
+        tests:
+          - unique
+          - not_null
+          
+  - name: stg_deal_changes
+    description: "Staging table for deal change history"
+    columns:
+      - name: deal_id
+        description: "Deal identifier"
+        tests:
+          - not_null
+      - name: change_time
+        description: "When the change occurred"
+        tests:
+          - not_null
+          
+  - name: stg_users
+    description: "Staging table for Pipedrive users"
+    columns:
+      - name: user_id
+        description: "Unique identifier for user"
+        tests:
+          - unique
+          - not_null

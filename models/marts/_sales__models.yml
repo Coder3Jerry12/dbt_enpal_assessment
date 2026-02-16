@@ -1,0 +1,39 @@
+version: 1
+
+models:
+  - name: rep_sales_funnel_monthly
+    description: |
+      Monthly sales funnel report showing deal entry counts by funnel step.
+      
+      Funnel Steps:
+      - Step 1: Lead Generation
+      - Step 2: Qualified Lead
+      - Step 2.1: Sales Call 1 (activity-based)
+      - Step 3: Needs Assessment
+      - Step 3.1: Sales Call 2 (activity-based)
+      - Step 4: Proposal/Quote Preparation
+      - Step 5: Negotiation
+      - Step 6: Closing
+      - Step 7: Implementation/Onboarding
+      - Step 8: Follow-up/Customer Success
+      - Step 9: Renewal/Expansion
+      
+    columns:
+      - name: month
+        description: "First day of the month"
+        tests:
+          - not_null
+      - name: kpi_name
+        description: "KPI metric name (always 'Deals Entered')"
+        tests:
+          - not_null
+          - accepted_values:
+              values: ['Deals Entered']
+      - name: funnel_step
+        description: "Funnel step name with step number prefix"
+        tests:
+          - not_null
+      - name: deals_count
+        description: "Count of distinct deals that entered this funnel step in this month"
+        tests:
+          - not_null
